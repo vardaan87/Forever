@@ -142,7 +142,7 @@ const Add = ({ token }) => {
         <textarea
           onChange={(e) => setDescription(e.target.value)}
           value={description}
-          className="w-full max-w-125 px-3 py-2"
+          className="w-full max-w-125 h-20 px-3 py-2 resize-none"
           type="text"
           placeholder="Write content here"
           required
