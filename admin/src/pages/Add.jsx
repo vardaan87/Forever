@@ -303,7 +303,10 @@ const Add = ({ token }) => {
         </label>
       </div>
 
-      <button type="submit" className="w-28 py-3 mt-4 bg-black text-white">
+      <button
+        type="submit"
+        className="w-28 py-3 mt-4 rounded-md bg-black text-white font-medium transition duration-150 hover:bg-gray-800 active:scale-95 active:bg-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+      >
         ADD
       </button>
     </form>
