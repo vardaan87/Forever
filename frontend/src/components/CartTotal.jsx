@@ -20,14 +20,18 @@ const CartTotal = () => {
             {currency} {subtotal.toFixed(2)}
           </p>
         </div>
-        <hr />
-        <div className=" flex justify-between">
-          <p>Platform Fee</p>
-          <p>
-            {currency} {fee.toFixed(2)}
-          </p>
-        </div>
-        <hr />
+        {subtotal > 0 && (
+          <>
+            <hr />
+            <div className=" flex justify-between">
+              <p>Platform Fee</p>
+              <p>
+                {currency} {fee.toFixed(2)}
+              </p>
+            </div>
+            <hr />
+          </>
+        )}
         <div className="flex justify-between">
           <b>Total</b>
           <b>
