@@ -4,6 +4,8 @@ import { ShopContext } from "../context/ShopContext";
 import { assets } from "../assets/assets";
 import RelatedProducts from "../components/RelatedProducts";
 
+const sizeOrder = { S: 0, M: 1, L: 2, XL: 3, XXL: 4 };
+
 const Product = () => {
   const { productId } = useParams();
   const { products, currency, addToCart } = useContext(ShopContext);
@@ -65,20 +67,22 @@ const Product = () => {
           <div className="flex flex-col gap-4 my-8">
             <p>Select Size</p>
             <div className="flex gap-2">
-              {productData.sizes.map((item, index) => (
-                <button
-                  onClick={() => setSize(item)}
-                  aria-pressed={item === size}
-                  className={`min-w-12 border py-2 px-4 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${
-                    item === size
-                      ? "border-orange-600 bg-orange-600 text-white shadow-sm"
-                      : "border-gray-200 bg-gray-100 text-gray-700 hover:border-gray-400"
-                  }`}
-                  key={index}
-                >
-                  {item}
-                </button>
-              ))}
+              {[...productData.sizes]
+                .sort((a, b) => sizeOrder[a] - sizeOrder[b])
+                .map((item, index) => (
+                  <button
+                    onClick={() => setSize(item)}
+                    aria-pressed={item === size}
+                    className={`min-w-12 border py-2 px-4 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${
+                      item === size
+                        ? "border-orange-600 bg-orange-600 text-white shadow-sm"
+                        : "border-gray-200 bg-gray-100 text-gray-700 hover:border-gray-400"
+                    }`}
+                    key={index}
+                  >
+                    {item}
+                  </button>
+                ))}
             </div>
           </div>
           <button
