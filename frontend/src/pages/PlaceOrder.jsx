@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { assets } from "../assets/assets";
 import CartTotal from "../components/CartTotal";
 import Title from "../components/Title";
@@ -18,6 +18,12 @@ const PlaceOrder = () => {
         platformFee,
         products,
     } = useContext(ShopContext);
+
+    useEffect(() => {
+        if (!token) {
+            navigate("/login", { replace: true });
+        }
+    }, [token, navigate]);
 
     const [formData, setFormData] = useState({
         firstName: "",
@@ -70,6 +76,11 @@ const PlaceOrder = () => {
 
     const onSubmitHandler = async (event) => {
         event.preventDefault();
+        if (!token) {
+            navigate("/login", { replace: true });
+            return;
+        }
+
         try {
             let orderItems = [];
 
@@ -129,6 +140,10 @@ const PlaceOrder = () => {
             toast.error(error.message);
         }
     };
+
+    if (!token) {
+        return null;
+    }
 
     return (
         <form
