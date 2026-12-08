@@ -1,8 +1,8 @@
 import express from "express";
 import {
-  addToCart,
-  getUserCart,
-  updateCart,
+    addToCart,
+    getUserCart,
+    updateCart,
 } from "../controllers/cartController.js";
 import authUser from "../middleware/auth.js";
 

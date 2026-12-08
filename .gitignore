@@ -1,7 +1,6 @@
 # Environment files
 .env
-.env.*
-!.env.example
+.editorconfig
 
 # Dependencies
 node_modules/
